@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#231942" />
+    <title>Adith V C — Entrance Animation</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --background: #090714;
+        --splash: #231942;
+        --white: #fbf8ff;
+        --gold-light: #ffe7a3;
+        --gold-dark: #d49b42;
+        --entrance-duration: 7.325s;
+        --draw-duration: 3.22s;
+        --draw-delay: 0.4s;
+        --name-start: 3.8s;
+        --type-step: 0.17s;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        background: var(--background);
+        font-family: Montserrat, Arial, sans-serif;
+      }
+
+      .screen {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: var(--splash);
+        transform: scale(0);
+        border-radius: 50%;
+        animation: grow var(--entrance-duration) ease forwards;
+      }
+
+      .logo {
+        display: block;
+        width: min(78vw, 440px);
+        max-height: 65vh;
+        height: auto;
+      }
+
+      .portal-frame,
+      .portal-inner,
+      .orbit-path {
+        fill: none;
+        stroke-dasharray: 420;
+        stroke-dashoffset: 420;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .portal-frame {
+        stroke: var(--white);
+        stroke-width: 4;
+        animation: draw var(--draw-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards var(--draw-delay);
+      }
+
+      .portal-inner {
+        stroke: var(--white);
+        stroke-width: 1.5;
+        opacity: 0.32;
+        animation: draw 2.7s ease forwards 0.7s;
+      }
+
+      .orbit-path {
+        stroke: url(#gold);
+        stroke-width: 1.5;
+        opacity: 0.58;
+        animation: draw 2.8s ease forwards 0.6s;
+      }
+
+      .orbiting-accent {
+        opacity: 0;
+        animation: reveal 0.5s ease forwards 1.2s;
+      }
+
+      .initial, .accent {
+        opacity: 0;
+        animation: reveal var(--draw-duration) ease forwards var(--draw-delay);
+      }
+
+      .initial {
+        fill: url(#gold);
+        font: italic 700 112px Georgia, 'Times New Roman', serif;
+        filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.25));
+      }
+
+      .accent {
+        fill: none;
+        stroke: url(#gold);
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+
+      .name {
+        fill: var(--white);
+        font: 600 24px Montserrat, Arial, sans-serif;
+        letter-spacing: 8px;
+      }
+
+      .name tspan {
+        opacity: 0;
+        animation: type-in 0.12s steps(1, end) forwards;
+      }
+
+      .name tspan:nth-child(1) { animation-delay: var(--name-start); }
+      .name tspan:nth-child(2) { animation-delay: calc(var(--name-start) + var(--type-step)); }
+      .name tspan:nth-child(3) { animation-delay: calc(var(--name-start) + 2 * var(--type-step)); }
+      .name tspan:nth-child(4) { animation-delay: calc(var(--name-start) + 3 * var(--type-step)); }
+      .name tspan:nth-child(5) { animation-delay: calc(var(--name-start) + 4 * var(--type-step)); }
+      .name tspan:nth-child(6) { animation-delay: calc(var(--name-start) + 5 * var(--type-step)); }
+      .name tspan:nth-child(7) { animation-delay: calc(var(--name-start) + 6 * var(--type-step)); }
+      .name tspan:nth-child(8) { animation-delay: calc(var(--name-start) + 7 * var(--type-step)); }
+      .name tspan:nth-child(9) { animation-delay: calc(var(--name-start) + 8 * var(--type-step)); }
+
+      .replay {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 2;
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        border-radius: 999px;
+        padding: 10px 16px;
+        color: var(--white);
+        background: rgba(9, 7, 20, 0.48);
+        font: 500 14px Montserrat, Arial, sans-serif;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+      }
+
+      .replay:hover { background: rgba(9, 7, 20, 0.78); }
+      .replay:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+      @keyframes grow {
+        0% { transform: scale(0); border-radius: 50%; }
+        8.7%, 91.3% { transform: scale(1); border-radius: 0; }
+        100% { transform: scale(0); border-radius: 50%; }
+      }
+
+      @keyframes draw {
+        to { stroke-dashoffset: 0; }
+      }
+
+      @keyframes reveal {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes type-in { to { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .screen { animation-duration: 1ms; }
+        .portal-frame, .portal-inner, .orbit-path, .initial, .accent, .name tspan { animation-duration: 1ms; animation-delay: 0ms; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen" id="screen" aria-label="Adith V C entrance animation">
+      <svg class="logo" viewBox="0 0 440 340" role="img" aria-labelledby="logo-title">
+        <title id="logo-title">A gold letter A inside a sculpted portal arch, with Adith V C below</title>
+        <path class="portal-frame" d="M148 192V120C148 80.235 180.235 48 220 48C259.765 48 292 80.235 292 120V192" />
+        <path class="portal-inner" d="M166 181V123C166 93.177 190.177 69 220 69C249.823 69 274 93.177 274 123V181" />
+        <path class="orbit-path" id="orbitPath" d="M119 151C136 88 187 45 244 49C283 52 315 75 330 110" />
+        <circle class="orbiting-accent" r="4" fill="url(#gold)">
+          <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#orbitPath" />
+          </animateMotion>
+        </circle>
+        <text class="initial" x="220" y="145" text-anchor="middle">A</text>
+        <path class="accent" d="M187 159h66" />
+        <text class="name" x="220" y="273" text-anchor="middle"><tspan>A</tspan><tspan>D</tspan><tspan>I</tspan><tspan>T</tspan><tspan>H</tspan><tspan>&#160;</tspan><tspan>V</tspan><tspan>&#160;</tspan><tspan>C</tspan></text>
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe7a3" />
+            <stop offset="100%" stop-color="#d49b42" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </main>
+    <button class="replay" type="button" id="replay">Replay animation</button>
+    <script>
+      let screen = document.getElementById("screen");
+      document.getElementById("replay").addEventListener("click", () => {
+        const freshScreen = screen.cloneNode(true);
+        screen.replaceWith(freshScreen);
+        screen = freshScreen;
+      });
+    </script>
+  </body>
+</html>

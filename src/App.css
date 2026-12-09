@@ -1149,9 +1149,67 @@ body {
 .footer-sub { margin-top: 6px; font-size: 0.8rem; }
 
 /* ===== ANIMATIONS ===== */
+/* First-load signature entrance */
+.entrance-screen {
+  --entrance-duration: 7.325s;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color-scheme: dark;
+  background: #231942;
+  transform: scale(0);
+  border-radius: 50%;
+  animation: entrance-grow var(--entrance-duration) ease forwards;
+}
+.entrance-logo { display: block; width: min(78vw, 440px); max-height: 65vh; height: auto; }
+.entrance-portal-frame, .entrance-portal-inner, .entrance-orbit-path {
+  fill: none; stroke-dasharray: 420; stroke-dashoffset: 420; stroke-linecap: round; stroke-linejoin: round;
+}
+.entrance-portal-frame { stroke: #fbf8ff; stroke-width: 4; animation: entrance-draw 3.22s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.4s; }
+.entrance-portal-inner { stroke: #fbf8ff; stroke-width: 1.5; opacity: 0.32; animation: entrance-draw 2.7s ease forwards 0.7s; }
+.entrance-orbit-path { stroke: url(#entrance-gold); stroke-width: 1.5; opacity: 0.58; animation: entrance-draw 2.8s ease forwards 0.6s; }
+.entrance-orbiting-accent { opacity: 0; animation: entrance-reveal 0.5s ease forwards 1.2s; }
+.entrance-initial, .entrance-accent { opacity: 0; animation: entrance-reveal 3.22s ease forwards 0.4s; }
+.entrance-initial { fill: url(#entrance-gold); font: italic 700 112px Georgia, 'Times New Roman', serif; filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.25)); }
+.entrance-accent { fill: none; stroke: url(#entrance-gold); stroke-width: 2; stroke-linecap: round; }
+.entrance-name { fill: #fbf8ff; font: 600 24px Montserrat, Arial, sans-serif; letter-spacing: 8px; }
+.entrance-name tspan { opacity: 0; animation: entrance-type-in 0.12s steps(1, end) forwards; }
+@keyframes entrance-grow {
+  0% { transform: scale(0); border-radius: 50%; }
+  8.7%, 91.3% { transform: scale(1); border-radius: 0; }
+  100% { transform: scale(0); border-radius: 50%; }
+}
+@keyframes entrance-draw { to { stroke-dashoffset: 0; } }
+@keyframes entrance-reveal { to { opacity: 1; } }
+@keyframes entrance-type-in { to { opacity: 1; } }
+@keyframes portfolio-reveal { from { opacity: 0; } to { opacity: 1; } }
+.portfolio:not(.entry-ready) > :not(.entrance-screen) { visibility: hidden; }
+.portfolio.entry-ready > :not(.entrance-screen) { animation: portfolio-reveal 0.7s ease both; }
+.portfolio:not(.entry-ready) .hero-greeting,
+.portfolio:not(.entry-ready) .hero-name,
+.portfolio:not(.entry-ready) .hero-role,
+.portfolio:not(.entry-ready) .hero-bio,
+.portfolio:not(.entry-ready) .hero-actions,
+.portfolio:not(.entry-ready) .hero-socials,
+.portfolio:not(.entry-ready) .hero-visual { animation: none; }
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance-screen { animation-duration: 1ms; }
+  .entrance-portal-frame, .entrance-portal-inner, .entrance-orbit-path,
+  .entrance-initial, .entrance-accent, .entrance-name tspan {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+  .entrance-orbiting-accent { animation-duration: 1ms; animation-delay: 0ms; }
+  .portfolio.entry-ready > :not(.entrance-screen) { animation-duration: 1ms; }
 }
 @keyframes fadeIn {
   from { opacity: 0; }

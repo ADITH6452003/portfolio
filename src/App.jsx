@@ -311,6 +311,31 @@ const EXPERIENCE = [
 
 const ROLES = ['Frontend Developer', 'ML Developer', 'IoT Engineer', 'React Specialist', 'Problem Solver']
 
+function EntranceAnimation({ onComplete }) {
+  return (
+    <div
+      className="entrance-screen"
+      role="status"
+      aria-label="Welcome to Adith V C's portfolio"
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget && event.animationName === 'entrance-grow') onComplete()
+      }}
+    >
+      <svg className="entrance-logo" viewBox="0 0 440 340" role="img" aria-labelledby="entrance-title">
+        <title id="entrance-title">A gold letter A inside a portal arch, with Adith V C below</title>
+        <defs><linearGradient id="entrance-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#ffe7a3" /><stop offset="100%" stopColor="#d49b42" /></linearGradient></defs>
+        <path className="entrance-portal-frame" d="M148 192V120C148 80.235 180.235 48 220 48C259.765 48 292 80.235 292 120V192" />
+        <path className="entrance-portal-inner" d="M166 181V123C166 93.177 190.177 69 220 69C249.823 69 274 93.177 274 123V181" />
+        <path className="entrance-orbit-path" id="entrance-orbit" d="M119 151C136 88 187 45 244 49C283 52 315 75 330 110" />
+        <circle className="entrance-orbiting-accent" r="4" fill="url(#entrance-gold)"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#entrance-orbit" /></animateMotion></circle>
+        <text className="entrance-initial" x="220" y="145" textAnchor="middle">A</text>
+        <path className="entrance-accent" d="M187 159h66" />
+        <text className="entrance-name" x="220" y="273" textAnchor="middle">{'ADITH V C'.split('').map((letter, i) => <tspan key={i} style={{ animationDelay: `${3.8 + i * 0.17}s` }}>{letter === ' ' ? '\u00a0' : letter}</tspan>)}</text>
+      </svg>
+    </div>
+  )
+}
+
 function useTypewriter(words, speed = 80, pause = 1800) {
   const [display, setDisplay] = useState('')
   const [wordIdx, setWordIdx] = useState(0)
@@ -450,6 +475,7 @@ function TimelineItem({ year, role, place, desc, color, idx }) {
 }
 
 export default function App() {
+  const [entranceComplete, setEntranceComplete] = useState(false)
   const role = useTypewriter(ROLES)
   const [active, setActive] = useState('Home')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -485,7 +511,8 @@ export default function App() {
   const fast = `translate(${mx * 1.1}px, ${scroll * -0.14 + my * 1.1}px)`
 
   return (
-    <div className="portfolio">
+    <div className={`portfolio ${entranceComplete ? 'entry-ready' : ''}`}>
+      {!entranceComplete && <EntranceAnimation onComplete={() => setEntranceComplete(true)} />}
       <div className="bg-scene">
         <div className="bg-orb bg-orb1" />
         <div className="bg-orb bg-orb2" />
