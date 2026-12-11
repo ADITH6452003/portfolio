@@ -1,59 +1,137 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { useReveal } from '../hooks/useReveal';
 
-function useReveal(threshold = 0.12) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return [ref, visible];
-}
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export default function GitHubGraph() {
   const [ref, visible] = useReveal();
   const [data, setData] = useState([]);
-  
+  const [status, setStatus] = useState('loading');
+
   const currentYear = new Date().getFullYear();
   const lastYear = currentYear - 1;
 
   useEffect(() => {
-    fetch('https://github-contributions-api.jogruber.de/v4/ADITH6452003')
-      .then(res => res.json())
-      .then(resData => {
-         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-         
-         // Initialize 12 months with 0 contributions for both years
-         const chartData = months.map(m => ({ 
-           name: m, 
-           [lastYear]: 0, 
-           [currentYear]: 0 
-         }));
-         
-         // Process each day's contribution
-         resData.contributions.forEach(d => {
-           const [y, mStr] = d.date.split('-');
-           const year = parseInt(y, 10);
-           if (year === currentYear || year === lastYear) {
-             const monthIndex = parseInt(mStr, 10) - 1;
-             chartData[monthIndex][year] += d.count;
-           }
-         });
-         
-         setData(chartData);
+    const controller = new AbortController();
+
+    fetch('https://github-contributions-api.jogruber.de/v4/ADITH6452003', {
+      signal: controller.signal,
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
       })
-      .catch(console.error);
+      .then((resData) => {
+        if (!Array.isArray(resData?.contributions)) {
+          throw new Error('Invalid contributions payload');
+        }
+
+        const chartData = MONTHS.map((m) => ({
+          name: m,
+          [lastYear]: 0,
+          [currentYear]: 0,
+        }));
+
+        resData.contributions.forEach((d) => {
+          const [y, mStr] = d.date.split('-');
+          const year = parseInt(y, 10);
+          if (year === currentYear || year === lastYear) {
+            const monthIndex = parseInt(mStr, 10) - 1;
+            if (chartData[monthIndex]) {
+              chartData[monthIndex][year] += d.count;
+            }
+          }
+        });
+
+        setData(chartData);
+        setStatus('ready');
+      })
+      .catch((err) => {
+        if (err.name === 'AbortError') return;
+        console.error('GitHubGraph fetch error:', err);
+        setStatus('error');
+      });
+
+    return () => controller.abort();
   }, [currentYear, lastYear]);
+
+  const renderChartBody = (yearKey, strokeColor, gradientId) => {
+    if (status === 'error') {
+      return (
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--text-muted)', textAlign: 'center', fontSize: '0.9rem' }}>
+          <span>Unable to load GitHub activity right now.</span>
+          <a
+            href="https://github.com/ADITH6452003"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: strokeColor, fontWeight: 600 }}
+          >
+            View profile on GitHub ↗
+          </a>
+        </div>
+      );
+    }
+
+    if (!visible || status === 'loading' || data.length === 0) {
+      return (
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
+          Loading Activity...
+        </div>
+      );
+    }
+
+    return (
+      <div style={{ flex: 1, minHeight: 0 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={data} margin={{ top: 0, right: 10, left: -20, bottom: 0 }}>
+            <defs>
+              <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor={strokeColor} stopOpacity={0.45} />
+                <stop offset="95%" stopColor={strokeColor} stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+            <XAxis
+              dataKey="name"
+              stroke="var(--text-muted)"
+              tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <YAxis
+              stroke="var(--text-muted)"
+              tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: 'var(--nav-bg)',
+                borderColor: 'var(--border)',
+                borderRadius: '8px',
+                color: 'var(--text-h)',
+                backdropFilter: 'blur(12px)',
+                boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              }}
+              itemStyle={{ color: 'var(--text-h)' }}
+              labelStyle={{ color: 'var(--text-muted)', fontWeight: 600 }}
+              cursor={{ stroke: 'var(--border)', strokeWidth: 2 }}
+            />
+            <Area
+              type="monotone"
+              dataKey={yearKey}
+              stroke={strokeColor}
+              strokeWidth={3}
+              fillOpacity={1}
+              fill={`url(#${gradientId})`}
+              name={`${yearKey}`}
+            />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+    );
+  };
 
   return (
     <section id="github-graph" className="section section-alt">
@@ -72,73 +150,27 @@ export default function GitHubGraph() {
           padding: '2rem',
           maxWidth: '1100px',
           margin: '0 auto',
-          background: 'var(--card-bg, #1a1a1a)',
+          background: 'var(--surface)',
           borderRadius: '16px',
-          border: '1px solid var(--border-color, rgba(255,255,255,0.1))',
-          boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
+          border: '1px solid var(--border)',
+          boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(30px)',
-          transition: 'opacity 0.6s ease-out, transform 0.6s ease-out'
+          transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
         }}
       >
-        {/* Last Year Graph */}
         <div style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
-          <h3 style={{ textAlign: 'center', color: '#8b5cf6', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>{lastYear} Contributions</h3>
-          {visible && data.length > 0 ? (
-            <div style={{ flex: 1, minHeight: 0 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data} margin={{ top: 0, right: 10, left: -20, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="colorLastYear" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.5}/>
-                      <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                  <XAxis dataKey="name" stroke="rgba(255,255,255,0.4)" tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <YAxis stroke="rgba(255,255,255,0.4)" tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: '#222', borderColor: '#444', borderRadius: '8px', color: '#fff', boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}
-                    itemStyle={{ color: '#fff' }}
-                    cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 2 }}
-                  />
-                  <Area type="monotone" dataKey={lastYear} stroke="#8b5cf6" strokeWidth={3} fillOpacity={1} fill="url(#colorLastYear)" name={`${lastYear}`} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>Loading Activity...</div>
-          )}
+          <h3 style={{ textAlign: 'center', color: '#b4533c', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>
+            {lastYear} Contributions
+          </h3>
+          {renderChartBody(lastYear, '#b4533c', 'colorLastYear')}
         </div>
 
-        {/* Current Year Graph */}
         <div style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
-          <h3 style={{ textAlign: 'center', color: '#10b981', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>{currentYear} Contributions</h3>
-          {visible && data.length > 0 ? (
-            <div style={{ flex: 1, minHeight: 0 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data} margin={{ top: 0, right: 10, left: -20, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="colorCurrentYear" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.5}/>
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                  <XAxis dataKey="name" stroke="rgba(255,255,255,0.4)" tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <YAxis stroke="rgba(255,255,255,0.4)" tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: '#222', borderColor: '#444', borderRadius: '8px', color: '#fff', boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}
-                    itemStyle={{ color: '#fff' }}
-                    cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 2 }}
-                  />
-                  <Area type="monotone" dataKey={currentYear} stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorCurrentYear)" name={`${currentYear}`} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>Loading Activity...</div>
-          )}
+          <h3 style={{ textAlign: 'center', color: '#2f5d50', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>
+            {currentYear} Contributions
+          </h3>
+          {renderChartBody(currentYear, '#2f5d50', 'colorCurrentYear')}
         </div>
       </div>
     </section>
