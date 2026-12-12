@@ -1,0 +1,78 @@
+{
+  "title": "Choose the visual world",
+  "question": "Choose the world this portfolio should live in.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Field Edition",
+      "kicker": "THE ROLL",
+      "lineage": "Independent publication cover systems",
+      "thesis": "The portfolio becomes a precise, human-edited engineering edition, where project evidence is presented like a carefully printed field report.",
+      "palette": ["#17191b", "#f1ede4", "#c84b31", "#687768"],
+      "materials": ["warm paper", "ink rules", "editorial type"],
+      "viewport": "A strong name-led masthead, a working portrait, and one current project statement, with project evidence immediately visible below.",
+      "risk": "Could feel like a magazine instead of an engineering portfolio unless the technical evidence stays explicit.",
+      "raised": [
+        {"from": "particle-detector discipline", "raise": "Technical readings and project mechanics are isolated with instrument-like precision instead of decorative labels."},
+        {"from": "WPA poster discipline", "raise": "The page is built from a few committed planes and ruled sections, keeping every surface readable."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Research Desk",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Technical notebooks and engineering reports",
+      "thesis": "A quiet research desk where projects read as documented experiments, decisions, and shipped outcomes.",
+      "palette": ["#20231f", "#ece7dc", "#b74d32", "#9eaa9a"],
+      "materials": ["graph stock", "pencil annotations", "bound folios"],
+      "viewport": "A left rail of work, a main sheet for the selected project, and live technical metadata rather than a conventional hero.",
+      "risk": "Familiar to editorial portfolios and can become overly quiet unless project imagery and motion carry a clear human presence."
+    },
+    {
+      "id": "challenger-poster",
+      "label": "The National-Edition Poster",
+      "verdict": "competitive",
+      "lineage": "WPA national-park travel posters",
+      "thesis": "A flat-ink engineering landscape with large type and a sequence that advances through Adith's work like a journey.",
+      "palette": ["#1f6b67", "#e6dfc7", "#c99a3d", "#a63d2f"],
+      "materials": ["flat ink", "silkscreen planes", "cream stock"],
+      "viewport": "A landscape-like first sheet, then flat planes revealing skills and projects in a distinct sequence.",
+      "case": "Strong on identity and visual confidence; may make project information feel more theatrical than recruiter-oriented.",
+      "risk": "The poster character can overpower dense project detail."
+    },
+    {
+      "id": "challenger-cloud",
+      "label": "Systems Quarry",
+      "verdict": "competitive",
+      "lineage": "constructed cloud architecture",
+      "thesis": "Projects are assembled systems whose architecture, data, and deployment are exposed as buildable parts.",
+      "palette": ["#111820", "#dfe5e2", "#6d8791", "#9da4a6"],
+      "materials": ["cut stone", "blue voids", "steel edges"],
+      "viewport": "A system block is assembled from the center outward, opening onto a real project and its stack.",
+      "case": "Excellent for communicating system thinking; less direct for an immediate hiring and contact decision.",
+      "risk": "Spatial metaphor may compete with the evidence."
+    },
+    {
+      "id": "challenger-particle",
+      "label": "Event Lab",
+      "verdict": "declined",
+      "lineage": "particle detector event displays",
+      "palette": ["#10171d", "#8ba8b8", "#e0a63a", "#55a7a1"],
+      "materials": ["steel rings", "signal tracks", "calorimeter planes"],
+      "case": "A recruiter may not identify immediately with detector instrumentation.",
+      "kept": "Concentric precision and the discipline of making complex systems readable."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A polished dark portfolio with a large name, restrained cards, project galleries, and a direct contact call.",
+    "palette": ["#171717", "#f4f1ea", "#b2b2a8", "#4f665b"],
+    "materials": ["clean grid", "soft surfaces", "product photography"],
+    "viewport": "The conventional portfolio arrangement: hero, work, skills, experience, and contact.",
+    "risk": "Clear and familiar, but difficult to distinguish from the wider portfolio category."
+  },
+  "steer": true
+}

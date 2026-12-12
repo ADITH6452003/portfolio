@@ -160,17 +160,17 @@ export default function GitHubGraph() {
         }}
       >
         <div style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
-          <h3 style={{ textAlign: 'center', color: '#b4533c', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>
+          <h3 style={{ textAlign: 'center', color: 'var(--primary)', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>
             {lastYear} Contributions
           </h3>
-          {renderChartBody(lastYear, '#b4533c', 'colorLastYear')}
+          {renderChartBody(lastYear, 'var(--primary)', 'colorLastYear')}
         </div>
 
         <div style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
-          <h3 style={{ textAlign: 'center', color: '#2f5d50', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>
+          <h3 style={{ textAlign: 'center', color: 'var(--secondary)', marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 'bold' }}>
             {currentYear} Contributions
           </h3>
-          {renderChartBody(currentYear, '#2f5d50', 'colorCurrentYear')}
+          {renderChartBody(currentYear, 'var(--secondary)', 'colorCurrentYear')}
         </div>
       </div>
     </section>

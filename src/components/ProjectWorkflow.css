@@ -101,12 +101,8 @@
   align-items: center;
   justify-content: center;
   z-index: 2;
-  border: 2px solid #0d111d; /* Matches the dark background theme */
+  border: 2px solid var(--bg);
   transition: transform 0.2s ease;
-}
-
-[data-theme='light'] .flow-step-dot {
-  border-color: #ffffff;
 }
 
 .flow-step-item:hover .flow-step-dot {

@@ -3,13 +3,13 @@ import './ProjectWorkflow.css'
 import { AtomIcon, BotIcon, DatabaseIcon, PlugIcon, RadioIcon, SettingsIcon, UserIcon } from './Icons'
 
 const TYPE_CONFIG = {
-  user: { label: 'User Action', Icon: UserIcon, color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.1)' },
-  ui: { label: 'UI / React', Icon: AtomIcon, color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.1)' },
-  api: { label: 'API / Network', Icon: PlugIcon, color: '#06b6d4', bg: 'rgba(6, 182, 212, 0.1)' },
-  server: { label: 'Server / Logic', Icon: SettingsIcon, color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.1)' },
-  db: { label: 'Database', Icon: DatabaseIcon, color: '#ec4899', bg: 'rgba(236, 72, 153, 0.1)' },
-  ml: { label: 'ML / AI Model', Icon: BotIcon, color: '#10b981', bg: 'rgba(16, 185, 129, 0.1)' },
-  external: { label: 'External Service', Icon: RadioIcon, color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.1)' },
+  user: { label: 'User Action', Icon: UserIcon, color: 'var(--flow-user)' },
+  ui: { label: 'UI / React', Icon: AtomIcon, color: 'var(--flow-ui)' },
+  api: { label: 'API / Network', Icon: PlugIcon, color: 'var(--flow-api)' },
+  server: { label: 'Server / Logic', Icon: SettingsIcon, color: 'var(--flow-server)' },
+  db: { label: 'Database', Icon: DatabaseIcon, color: 'var(--flow-db)' },
+  ml: { label: 'ML / AI Model', Icon: BotIcon, color: 'var(--flow-ml)' },
+  external: { label: 'External Service', Icon: RadioIcon, color: 'var(--flow-external)' },
 }
 
 export default function ProjectWorkflow({ flows, accentColor }) {
@@ -50,11 +50,18 @@ export default function ProjectWorkflow({ flows, accentColor }) {
             const StepIcon = config.Icon
             return (
               <div key={stepIdx} className="flow-step-item">
-                <div className="flow-step-dot" style={{ backgroundColor: config.color, boxShadow: `0 0 8px ${config.color}` }}>
+                <div className="flow-step-dot" style={{ backgroundColor: config.color, color: 'var(--button-text)', boxShadow: `0 0 8px ${config.color}` }}>
                   <span className="flow-step-icon"><StepIcon size={11} /></span>
                 </div>
                 <div className="flow-step-content">
-                  <span className="flow-step-badge" style={{ color: config.color, backgroundColor: config.bg, borderColor: `${config.color}20` }}>
+                  <span
+                    className="flow-step-badge"
+                    style={{
+                      color: config.color,
+                      backgroundColor: `color-mix(in srgb, ${config.color} 12%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${config.color} 28%, transparent)`,
+                    }}
+                  >
                     {config.label}
                   </span>
                   <p className="flow-step-label">{step.label}</p>

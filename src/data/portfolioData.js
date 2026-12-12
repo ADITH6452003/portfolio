@@ -67,7 +67,7 @@ export const PROJECTS = [
       }
     ],
     tags: ['React', 'Node.js', 'Terraform', 'Gemini API', 'Docker', 'Provider Adapters'],
-    color: '#6b4e71',
+    color: 'var(--primary)',
     live: 'https://arc-01-cloud-architecture-recommendation.onrender.com',
     repo: 'https://github.com/SECE-24-28/arc1-ta-mlops-project',
   },
@@ -113,7 +113,7 @@ export const PROJECTS = [
       }
     ],
     tags: ['React', 'Node.js', 'MongoDB', 'Express', 'Vite'],
-    color: '#b46927',
+    color: 'var(--secondary)',
     live: 'https://habittrack-front.vercel.app/',
     repo: 'https://github.com/ADITH6452003/habittrack-front',
   },
@@ -147,7 +147,7 @@ export const PROJECTS = [
       }
     ],
     tags: ['Python', 'Flask', 'Random Forest', 'Groq API', 'Leaflet'],
-    color: '#2f5d50',
+    color: 'var(--primary)',
     live: 'https://random-forest-crop-prediction-tz02.onrender.com',
     repo: 'https://github.com/ADITH6452003/random-forest-crop-prediction',
   },
@@ -179,7 +179,7 @@ export const PROJECTS = [
       }
     ],
     tags: ['React', 'Node.js', 'MongoDB', 'JWT', 'Express'],
-    color: '#3b5b6d',
+    color: 'var(--secondary)',
     live: 'https://lms-frontend-sable-six.vercel.app/',
     repo: 'https://github.com/ADITH6452003/LMSFrontend',
   },
@@ -212,7 +212,7 @@ export const PROJECTS = [
       }
     ],
     tags: ['React 19', 'Node.js', 'MongoDB', 'JWT', 'Groq AI', 'Tailwind'],
-    color: '#2d6a76',
+    color: 'var(--primary)',
     live: 'https://edu-net-frontend.vercel.app/',
     repo: 'https://github.com/ADITH6452003/EduNet-frontend',
   },
@@ -235,7 +235,7 @@ export const PROJECTS = [
       }
     ],
     tags: ['React 19', 'Node.js', 'MongoDB', 'JWT', 'Express'],
-    color: '#b4533c',
+    color: 'var(--secondary)',
     live: 'https://bloggergo-front.vercel.app/',
     repo: 'https://github.com/ADITH6452003/Bloggergo-front',
   },
@@ -247,28 +247,28 @@ export const EXPERIENCE = [
     role: 'Full Stack Developer',
     place: 'Self-Directed Projects',
     desc: 'Built and deployed 6+ production-grade web, cloud, and AI systems covering cloud IaC, habit tracking, blogging, classroom management, leave workflows, and ML-powered crop prediction using React, Node.js, Python, and MongoDB.',
-    color: '#2f5d50',
+    color: 'var(--primary)',
   },
   {
     year: '2024',
     role: 'ML Engineer',
     place: 'Academic Project — PlantGenius',
     desc: 'Designed and trained a Random Forest classifier with 5-fold cross-validation for crop recommendation. Integrated Groq LLM API for conversational AI and Leaflet for live geo-data.',
-    color: '#3b5b6d',
+    color: 'var(--secondary)',
   },
   {
     year: '2023 – 2024',
     role: 'IoT & Embedded Systems Developer',
     place: 'Academic Research',
     desc: 'Developed farm automation systems using ESP32 microcontrollers. Built sensor pipelines for soil moisture, temperature, and humidity with real-time data transmission.',
-    color: '#b46927',
+    color: 'var(--primary)',
   },
   {
     year: '2023',
     role: 'Frontend Developer',
     place: 'College Projects',
     desc: 'Started building React-based UIs with a focus on component architecture, responsive design, and clean user experiences. Learned REST API integration and state management.',
-    color: '#b4533c',
+    color: 'var(--secondary)',
   },
 ]
 
